@@ -23,6 +23,11 @@
   });
 
   document.querySelectorAll('a.dl').forEach(link => {
+    // Sur iPhone/iPad rien n'est téléchargé : clic compté à part dans GoatCounter.
+    if (isIos && link.dataset.goatcounterClick) {
+      link.dataset.goatcounterClick = link.dataset.goatcounterClick.replace('telecharger', 'ios');
+      link.dataset.goatcounterTitle = `${link.dataset.goatcounterTitle} (iPhone/iPad, sans téléchargement)`;
+    }
     link.addEventListener('click', event => {
       if (isIos) event.preventDefault();
       dialog.querySelectorAll('a.retry').forEach(a => { a.href = link.href; });
